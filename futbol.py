@@ -78,13 +78,13 @@ def aprueba_rendimineto():
           lista_goles = jugador["goles"]
           if len(lista_goles) > 0:
                promedio = sum(lista_goles) / len(lista_goles)
-     else:
-          promedio = 0
+          else:
+               promedio = 0
 
           if promedio >= 0.5:
-               estado = "Aprueba rendimiento goleador"
+            estado = "Aprueba rendimiento goleador"
           else:
-                estado = "No aprueba rendimiento goleador"
+            estado = "No aprueba rendimiento goleador"
           print(f"Jugador: {jugador['nombre']}, Promedio de goles: {round(promedio, 2)}, Estado: {estado}")
 
 opcion = ""
