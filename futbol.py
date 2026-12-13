@@ -57,9 +57,31 @@ def ver_promedio_y_tabla():
 
     print(f"Jugador: {jugador['nombre']}, Equipo: {jugador['equipo']}, total goles: {suma}, Promedio: {round(promedio, 2)}")
 
-datos_tabla.append({
-     "jugador": jugador["nombre"],
-     "equipo": jugador["equipo"],
-     "total_goles": suma,
-     "promedio": round(promedio, 2)
-})
+    datos_tabla.append({
+        "jugador": jugador["nombre"],
+        "equipo": jugador["equipo"],
+        "total_goles": suma,
+        "promedio": round(promedio, 2)
+    })
+
+    df = pd.DataFrame(datos_tabla)
+    print("Resumen en forma de tabla:")
+    print(df)
+
+def aprueba_rendimineto():
+     print("Verificar si un jugador aprueba el rendimiento")
+     if len(lista_jugadores) == 0:
+         print("No hay jugadores registrados.")
+         return
+
+     for jugador in lista_jugadores:
+          lista_goles = jugador["goles"]
+          if len(lista_goles) > 0:
+               promedio = sum(lista_goles) / len(lista_goles)
+        else:
+          promedio = 0
+
+          if promedio >= 0.5:
+               estado = "Aprueba rendimiento goleador"
+         print(f"Jugador: {jugador['nombre']}, Promedio de goles: {round(promedio, 2)}, Estado: {estado}")
+     
