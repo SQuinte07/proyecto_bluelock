@@ -84,4 +84,28 @@ def aprueba_rendimineto():
           if promedio >= 0.5:
                estado = "Aprueba rendimiento goleador"
          print(f"Jugador: {jugador['nombre']}, Promedio de goles: {round(promedio, 2)}, Estado: {estado}")
-     
+
+ opcion = ""
+
+while opcion != "5":
+    print("\nMenu de opciones:")
+    print("1. Registrar jugador")
+    print("2. Registrar goles en un partido")
+    print("3. Ver promedio y tabla de goles")
+    print("4. Verificar si un jugador aprueba el rendimiento")
+    print("5. Salir")
+
+    opcion = input("Seleccione una opción (1-5): ")
+
+    if opcion == "1":
+        registrar_jugador()
+    elif opcion == "2":
+        registrar_goles()
+    elif opcion == "3":
+        ver_promedio_y_tabla()
+    elif opcion == "4":
+        aprueba_rendimineto()
+    elif opcion == "5":
+        print("Saliendo del programa...")
+    else:
+        print("Opción inválida. Por favor, seleccione una opción válida.")   
