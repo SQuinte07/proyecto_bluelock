@@ -24,7 +24,7 @@ def registrar_goles():
             print("Aun no hay jugadores registrados.")
             return
 
-        nombre_jugador = input("Escriba el nombre del jugador: ")
+        nombre_buscar = input("Escriba el nombre del jugador: ")
         encontrado = False
 
         for jugador in lista_jugadores:
@@ -51,22 +51,22 @@ def ver_promedio_y_tabla():
           if len(lista_goles) > 0:
                suma = sum(lista_goles)
                promedio = suma / len(lista_goles)
-        else: 
-          suma = 0
-          promedio = 0.0
+          else: 
+               suma = 0
+               promedio = 0.0
 
-    print(f"Jugador: {jugador['nombre']}, Equipo: {jugador['equipo']}, total goles: {suma}, Promedio: {round(promedio, 2)}")
+          print(f"Jugador: {jugador['nombre']}, Equipo: {jugador['equipo']}, total goles: {suma}, Promedio: {round(promedio, 2)}")
 
-    datos_tabla.append({
-        "jugador": jugador["nombre"],
-        "equipo": jugador["equipo"],
-        "total_goles": suma,
-        "promedio": round(promedio, 2)
-    })
+          datos_tabla.append({
+            "jugador": jugador["nombre"],
+            "equipo": jugador["equipo"],
+            "total_goles": suma,
+            "promedio": round(promedio, 2)
+        })
 
-    df = pd.DataFrame(datos_tabla)
-    print("Resumen en forma de tabla:")
-    print(df)
+     df = pd.DataFrame(datos_tabla)
+     print("Resumen en forma de tabla:")
+     print(df)
 
 def aprueba_rendimineto():
      print("Verificar si un jugador aprueba el rendimiento")
@@ -78,14 +78,16 @@ def aprueba_rendimineto():
           lista_goles = jugador["goles"]
           if len(lista_goles) > 0:
                promedio = sum(lista_goles) / len(lista_goles)
-        else:
+     else:
           promedio = 0
 
           if promedio >= 0.5:
                estado = "Aprueba rendimiento goleador"
-         print(f"Jugador: {jugador['nombre']}, Promedio de goles: {round(promedio, 2)}, Estado: {estado}")
+          else:
+                estado = "No aprueba rendimiento goleador"
+          print(f"Jugador: {jugador['nombre']}, Promedio de goles: {round(promedio, 2)}, Estado: {estado}")
 
- opcion = ""
+opcion = ""
 
 while opcion != "5":
     print("\nMenu de opciones:")
@@ -108,4 +110,4 @@ while opcion != "5":
     elif opcion == "5":
         print("Saliendo del programa...")
     else:
-        print("Opción inválida. Por favor, seleccione una opción válida.")   
+        print("Opción inválida. Por favor, seleccione una opción válida.")
